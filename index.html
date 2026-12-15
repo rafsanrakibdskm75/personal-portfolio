@@ -52,7 +52,7 @@ async function loadGitHubProjects(){
       const language=repo.language||'Development';
       const topics=(repo.topics||[]).slice(0,2);
       const tags=[language,...topics].slice(0,3);
-      const cover='https://opengraph.githubassets.com/1/'+encodeURIComponent(repo.full_name);
+      const cover='https://opengraph.githubassets.com/1/'+repo.full_name;
       const avatar=repo.owner&&repo.owner.avatar_url?repo.owner.avatar_url:'';
       return '<article class="project"><div class="visual '+color+'"><img class="project-cover" src="'+escapeHTML(cover)+'" alt="'+escapeHTML(repo.name)+' GitHub project preview" loading="lazy" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}else{this.dataset.fallback=\''+escapeHTML(avatar)+'\';this.src=this.dataset.fallback}"><small>'+String(index+1).padStart(2,'0')+' / GITHUB PROJECT</small><div class="glyph">'+glyph+'</div></div><div class="pinfo"><div class="category">'+escapeHTML(language)+'</div><div class="ptitle"><h3>'+escapeHTML(repo.name.replace(/[-_]/g,' '))+'</h3><a class="external" href="'+escapeHTML(repo.html_url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+escapeHTML(repo.name)+' on GitHub">↗</a></div><p>'+escapeHTML(description)+'</p><div class="tags">'+tags.map(tag=>'<span>'+escapeHTML(tag)+'</span>').join('')+'</div><a class="repo" href="'+escapeHTML(repo.html_url)+'" target="_blank" rel="noopener noreferrer">Project repository ↗</a></div></article>';
     }).join('');
